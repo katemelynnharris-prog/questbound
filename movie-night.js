@@ -7,7 +7,7 @@ async function qbLoadMovieNight(){
 }
 function qbEnsureMovieNight(){
  if(state.movieNight||qbMovieLoadPromise||qbMovieLoadError)return;
- qbLoadMovieNight().catch(()=>{}).finally(()=>{if(state.tab==='Guild')renderGuild()});
+ qbLoadMovieNight().catch(()=>{}).finally(()=>{if(state.tab==='Pastimes')qbRefreshPastimes()});
 }
 const qbLoadAllBeforeMovieNight=loadAll;
 loadAll=async function(){await qbLoadAllBeforeMovieNight();try{await qbLoadMovieNight()}catch(e){console.warn('Movie Night unavailable',e)}};
@@ -36,12 +36,12 @@ async function qbMovieAction(action,extra={}){
   else if(action.startsWith('show-'))showToast('Show checklist updated.');
   else if(action==='pass')showToast('Movie Pass used. Your partner keeps the next regular turn.');
   else if(action==='remove')showToast('Movie removed from your list.');
-  document.querySelector('.qb-modal[data-movie-modal]')?.remove();qbMovieNightOpen=true;if(action==='watched'||action.startsWith('series-'))await qbReloadCore();else renderGuild();
- }catch(e){alert(e.message);document.querySelector('.qb-modal[data-movie-modal]')?.remove();await qbLoadMovieNight().catch(()=>{});renderGuild()}finally{qbMovieSaving=false}
+  document.querySelector('.qb-modal[data-movie-modal]')?.remove();qbMovieNightOpen=true;if(action==='watched'||action.startsWith('series-'))await qbReloadCore();else qbRefreshPastimes();
+ }catch(e){alert(e.message);document.querySelector('.qb-modal[data-movie-modal]')?.remove();await qbLoadMovieNight().catch(()=>{});qbRefreshPastimes()}finally{qbMovieSaving=false}
 }
 function qbWireMovieNight(){
  const panel=screen.querySelector('.qb-movie-night');if(!panel)return;
- const retry=panel.querySelector('#qbRetryMovieNight');if(retry){retry.onclick=()=>{qbMovieLoadError='';renderGuild()};return}if(!state.movieNight)return;
+ const retry=panel.querySelector('#qbRetryMovieNight');if(retry){retry.onclick=()=>{qbMovieLoadError='';qbRefreshPastimes()};return}if(!state.movieNight)return;
  panel.querySelectorAll('details').forEach(d=>{if(qbMovieOpenSections.includes(d.dataset.seriesSection||d.className))d.open=true});
  panel.addEventListener('toggle',()=>{qbMovieNightOpen=panel.open});
  panel.querySelectorAll('[data-movie-action]').forEach(b=>b.onclick=()=>{
@@ -72,5 +72,3 @@ function qbWireMovieNight(){
  panel.querySelectorAll('[data-show-reopen]').forEach(b=>b.onclick=()=>qbMovieAction('show-reopen',{p_show_id:b.dataset.showReopen}));
  panel.querySelector('#qbMovieAddForm').onsubmit=e=>{e.preventDefault();if(!text.value.trim())return;qbMovieAction('add',{p_titles:text.value,p_season:panel.querySelector('#qbMovieSeason').value,p_shared:panel.querySelector('#qbMovieList').value==='both'})};
 }
-const qbGuildBeforeMovieNight=renderGuild;
-renderGuild=function(){const result=qbGuildBeforeMovieNight();const card=qbMovieNightCard();const anchor=screen.querySelector('.guild-banner');if(anchor)anchor.insertAdjacentHTML('afterend',card);else screen.insertAdjacentHTML('afterbegin',card);qbWireMovieNight();qbEnsureMovieNight();return result};
