@@ -1,0 +1,20 @@
+/* Dawnward navigation and Today layout — use existing theme colors until the full refresh. */
+#app #mainNav.main-nav.qb-dawnward-nav{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr)) minmax(42px,auto);gap:0!important;padding:0 clamp(4px,2vw,22px)!important;overflow:visible!important;mask-image:none!important;-webkit-mask-image:none!important}
+#app #mainNav.main-nav.qb-dawnward-nav button{width:100%;min-width:0!important;min-height:52px;padding:12px 4px 16px!important;letter-spacing:.035em!important;font-size:clamp(.7rem,2.3vw,.95rem)!important;white-space:nowrap}
+#app #mainNav.main-nav.qb-dawnward-nav .qb-dawnward-settings{font-family:system-ui,sans-serif!important;font-size:1.2rem!important;min-width:42px!important}
+#app #qbDawnwardSubnav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:8px 12px;background:var(--panel);border-bottom:1px solid var(--line)}
+#app #qbDawnwardSubnav[hidden]{display:none!important}
+#app #qbDawnwardSubnav button{font-size:.85rem;padding:8px 12px;min-height:40px}
+#app #qbDawnwardSubnav button:not(.active){background:transparent!important;color:var(--muted)!important;border-color:transparent!important;box-shadow:none!important}
+#app #qbDawnwardSubnav button.active{border-color:var(--gold2)!important}
+#app #screen [data-qb-dawnward-card="streaks"]{width:100%;margin-bottom:16px}
+#app #screen .qb-dawnward-budget{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+#app #screen .qb-dawnward-budget small{flex:1;min-width:100px}
+#app #screen .qb-dawnward-actions{padding:clamp(14px,2vw,22px);margin-bottom:16px}
+#app #screen .qb-dawnward-actions>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#app #screen .qb-dawnward-actions button{min-height:44px;white-space:normal}
+#app #screen .qb-dawnward-more{border:1px solid var(--line);border-radius:8px;margin:16px 0;padding:0 14px}
+#app #screen .qb-dawnward-more>summary{cursor:pointer;padding:16px 4px;font-size:1rem;color:var(--gold)}
+#app #screen .qb-dawnward-more-content{display:grid;gap:16px;padding-bottom:14px}
+#app #screen [data-qb-dawnward-card="weekly"]{scroll-margin-top:90px}
+@media(max-width:420px){#app #mainNav.main-nav.qb-dawnward-nav{grid-template-columns:repeat(5,minmax(0,1fr)) 38px;padding:0 2px!important}#app #mainNav.main-nav.qb-dawnward-nav button{font-size:.69rem!important;letter-spacing:0!important;padding-inline:2px!important}#app #mainNav.main-nav.qb-dawnward-nav .qb-dawnward-settings{min-width:38px!important}#app #mainNav.main-nav.qb-dawnward-nav button::before{display:none}#app #mainNav.main-nav.qb-dawnward-nav button::after{left:6px;right:6px}#app #qbDawnwardSubnav{padding:6px;gap:2px}#app #qbDawnwardSubnav button{padding:6px 8px;font-size:.78rem}}
