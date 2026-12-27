@@ -5,3 +5,19 @@
 /* One main action; supporting choices remain folded until needed. */
 .qb-training-simple{max-width:920px;margin:0 auto}.qb-training-week-simple{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:28px;padding:20px 8px}.qb-training-week-simple h2{font-size:1.6rem;margin:4px 0 10px}.qb-training-week-simple p{margin:0}.qb-training-week-simple small{display:block;color:var(--muted,#aaa99b);margin-top:4px}.qb-training-simple>.card{margin-bottom:18px}.qb-training-simple summary{cursor:pointer;padding:9px 0;color:var(--gold,#d1b56f)}.qb-workout-primary{display:block;width:100%;margin:18px 0 12px}.qb-workout-duration{color:var(--muted,#aaa99b)}.qb-workout-steps{padding:0;list-style:none;counter-reset:workout}.qb-workout-steps li{padding:13px 0;border-bottom:1px solid #4c4834;counter-increment:workout}.qb-workout-steps li>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px 15px}.qb-workout-steps li b:before{content:counter(workout) '. ';color:var(--gold,#d1b56f)}.qb-workout-steps li span{font-size:.95rem;color:#c8b98f}.qb-workout-steps small{display:block;margin:5px 0;color:var(--muted,#aaa99b)}.qb-training-simple .qb-workout-log .qb-exercise p,.qb-training-simple .qb-workout-log .qb-exercise-heading small{display:none}.qb-training-simple .qb-workout-log .qb-last-load{display:block}.qb-workout-alternatives button{flex:1 1 150px}.qb-training-simple .qb-training-records h3{margin-top:16px}.qb-training-week-simple .progress{max-width:340px}
 @media(max-width:600px){.qb-training-week-simple{gap:14px;padding:16px 0}.qb-training-week-simple h2{font-size:1.3rem}.qb-training-week-simple p b{font-size:.95rem}.qb-training-week-simple small{font-size:.85rem}.qb-workout-steps li>div{display:block}.qb-workout-steps li span{display:block;margin-top:4px}}
+
+/* Dawnward workout request and visible character attributes. Uses the current theme tokens. */
+#app #screen .qb-dawnward-request{display:grid;gap:14px;margin:18px 0 10px}
+#app #screen .qb-dawnward-request-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#app #screen .qb-dawnward-request label{display:grid;gap:6px;min-width:0}
+#app #screen .qb-dawnward-request select{width:100%;min-width:0;min-height:44px;margin:0}
+#app #screen .qb-dawnward-request select:disabled{opacity:.55}
+#app #screen .qb-dawnward-request .qb-workout-primary{margin:4px 0}
+#app #screen .qb-dawnward-request .fine{margin:0}
+#app #screen .qb-dawnward-stats{margin:18px 0;padding:clamp(16px,3vw,24px)}
+#app #screen .qb-dawnward-stats .qb-training-bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#app #screen .qb-dawnward-stats .qb-training-stat{min-width:0}
+#app #screen .qb-dawnward-deltas{border-top:1px solid var(--line);padding-top:12px;margin-top:16px}
+#app #screen .qb-dawnward-deltas .qb-stat-deltas{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+#app #screen .qb-dawnward-stats .fine{margin-top:14px}
+@media(max-width:520px){#app #screen .qb-dawnward-request-grid,#app #screen .qb-dawnward-stats .qb-training-bars{grid-template-columns:1fr}#app #screen .qb-dawnward-request select{font-size:16px}}
