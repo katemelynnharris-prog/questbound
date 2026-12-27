@@ -1,0 +1,98 @@
+/* Questbound 2027 — Dawnward. Final visual layer; no game-state or database changes. */
+:root{
+ color-scheme:light;
+ --qb-bg:#f1eee3;--qb-bg-deep:#e6ebdf;--qb-panel:#fffdf6;--qb-panel-raised:#f6f4eb;--qb-inset:#eeefe5;--qb-forest-shadow:#dce6d8;
+ --qb-border:#d2d8c8;--qb-border-soft:#e1e3d7;--qb-brass-dark:#765a27;--qb-brass:#95733b;--qb-brass-warm:#b29a65;--qb-brass-light:#806127;--qb-gold-soft:#765a27;
+ --qb-text:#2d4134;--qb-text-secondary:#445548;--qb-text-muted:#5e6b5c;--qb-text-disabled:#6b7468;
+ --qb-success:#376044;--qb-danger:#8c3931;--qb-danger-light:#9c4b40;--qb-fate:#5a526e;
+ --qb-oxblood:#f6e6df;--qb-crimson:#8c3931;--qb-red-worn:#a85c4f;--qb-ruby:#9e4c42;
+ --qb-progress-track:#e0e6d9;--qb-progress-start:#52765b;--qb-progress-end:#82a079;
+ --qb-shadow:0 4px 18px #34452d12;--qb-shadow-soft:0 2px 10px #34452d0d;
+ --qb-radius-panel:12px;--qb-radius-control:7px;
+ --bg:var(--qb-bg);--bg2:var(--qb-bg-deep);--panel:var(--qb-panel);--panel2:var(--qb-panel-raised);--panel3:var(--qb-inset);
+ --ink:var(--qb-text);--muted:var(--qb-text-muted);--muted2:var(--qb-text-muted);--line:var(--qb-border);--line2:#bcc8b6;--gold:var(--qb-brass-dark);--gold2:var(--qb-brass);--gold3:#6b5429;--good:#376044;--green:#52765b;--red:#8c3931;--purple:#63557f;--shadow:var(--qb-shadow);
+}
+html,body{background-color:var(--qb-bg)!important;color:var(--ink)!important}
+body{background-image:linear-gradient(180deg,#f6f2e7b8,#e9eddfd9 40%,#f6f2e7f5),url('./assets/background_global.png')!important;background-size:cover!important;background-position:center top!important}
+body::before{background:none!important;opacity:0!important}
+body #app{color:var(--ink)}
+body #app :is(h1,h2,h3,h4,h5,h6){color:var(--ink)!important;text-shadow:none!important}
+body #app :is(p,small,.fine,.muted,.secondary-text,.description,.metadata,.helper-text,.caption){color:var(--qb-text-secondary)!important;text-shadow:none!important}
+body #app :is(.eyebrow,.section-label,.category-label,.overline,.panel-label){color:var(--qb-brass-dark)!important;letter-spacing:.11em!important}
+body #app :is(.gold,.xp,.xp-value,.reward-value,.gold-value,.highlight-value){color:var(--qb-brass-dark)!important}
+body #app .good,body #app #screen .good{color:var(--good)!important}
+body #app .red,body #app #screen .red{color:var(--red)!important}
+body #app .topbar{background:linear-gradient(110deg,#344d3b,#42634e)!important;border-color:#a69a70!important;box-shadow:0 2px 10px #253a2826!important}
+body #app .topbar :is(.muted,small){color:#f5eedc!important}
+body #app .topbar .qb-brand-logo{filter:drop-shadow(0 1px 3px #182d2555)}
+body #app #mainNav.main-nav{background:#f9f7ee!important;border-bottom:1px solid var(--line)!important;border-top:0!important;box-shadow:0 2px 9px #34452d0c!important}
+body #app #mainNav.main-nav button{background:none!important;color:#526454!important;text-shadow:none!important}
+body #app #mainNav.main-nav button:is(.active,[aria-current="page"],:hover){background:#e4ebdc!important;color:#31543d!important}
+body #app #mainNav.main-nav button::after{background:linear-gradient(90deg,transparent,#95733b 20%,#b29a65 50%,#95733b 80%,transparent)}
+body #app #mainNav.main-nav button:focus-visible{outline:2px solid #52765b!important}
+body #app #qbDawnwardSubnav{background:#edf1e7!important}
+body #app #qbDawnwardSubnav button.active{background:#42634e!important;color:#fffdf6!important;border-color:#42634e!important}
+body #app #campaignStrip.campaign-strip{background:#e6ebdf!important;border-color:var(--line)!important;box-shadow:none!important;color:var(--ink)!important}
+body #app #campaignStrip.campaign-strip strong{color:var(--ink)!important}
+body #app #screen :is(.card,.panel,.home-card,.weekly-card,.player-card,.character-hero,.training-hero,.guild-banner,.ledger-head,.hall-hero,#qbUnifiedTreasury,.qb-character-hero,.qb-victory-callout,.campaign-card,.character-card),
+body #app :is(.auth-panel,.panel){
+ background:var(--panel)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:12px!important;box-shadow:var(--qb-shadow)!important;backdrop-filter:none!important;
+}
+body #app #screen .player-card{background:linear-gradient(145deg,#fffdf6,#e8edde)!important}
+body #app #screen .player-card::before{opacity:.1!important}
+body #app #screen .sprite-wrap{background:radial-gradient(ellipse at 50% 82%,#b9c7a966,transparent 70%)!important}
+body #app #screen :is(.player-badges>span,.character-stats>div,.streak-grid>div,.weekly-block,.road-block,.effect-row,.watch-row,.daily-quest,.daily-row,.qb-daily-row,.ledger-row,.quest-row,.activity-row,.history-row,.log-row,.qb-ability-ledger-entry,.inventory-slot,.vault-slot,.gear-slot,.empty-inline,.qb-training-stat,.qb-gym-person,.qb-training-objective,.qb-stat-deltas span,.inset,.note-box,.qb-ability-stat,.qb-ability-detail-stat,.qb-watch-postponed){
+ background:var(--qb-inset)!important;color:var(--ink)!important;border-color:var(--line)!important;border-radius:7px!important;box-shadow:none!important
+}
+body #app #screen :is(.quest-row,.watch-row,.effect-row,.qb-ability-ledger-entry):hover{background:#e2eadc!important;border-color:#9faf97!important}
+body #app #screen :is(.quest-row,.daily-quest,.qb-daily-row,.watch-row,.qb-training-stat,.qb-gym-person,.streak-grid>div) :is(b,strong,small,span):not(.good,.red,.gold){color:var(--ink)!important}
+body #app #screen :is(.count-pill,.status-chip,.level-seal,.rank-badge,.level-badge,.chip,.badge,.filter-chip,.tag,.bonus-chip,.featured-bonus){background:#e7ecdf!important;color:#405741!important;border-color:#c2cfbb!important;box-shadow:none!important;border-radius:6px!important}
+body #app #screen :is(.fate-card,.fate,.today-fate){background:#eeedf1!important;border-color:#d5cede!important;color:#49415a!important}
+body #app #screen .campaign-home{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+body #app #screen.qb-home-campaign-backdrop::before{background:linear-gradient(0deg,#f1eee3 0%,#f4f0e31a 38%,#dce7d72b 100%),url('./assets/background_campaign.png') 62% 18% / cover no-repeat!important}
+body #app #screen.qb-home-campaign-backdrop::after{background:linear-gradient(90deg,transparent,#b29a6577,transparent)!important;box-shadow:none!important}
+body #app #screen .campaign-home :is(.campaign-titleline,.chapter-grid,.campaign-foot){background:#fffdf6e8!important;border:1px solid #c7cebd!important;border-radius:9px!important;box-shadow:0 3px 16px #3046311a!important;backdrop-filter:blur(3px)!important;color:var(--ink)!important}
+body #app #screen .campaign-titleline :is(h2,h3,strong){color:#304c38!important;text-shadow:none!important}
+body #app #screen .chapter{border-top-color:#c3cbb9!important}
+body #app #screen .chapter.reached{border-top-color:#52765b!important}
+body #app #screen .chapter :is(b,span),body #app #screen .chapter.reached b{color:var(--ink)!important}
+body #app #screen .chapter.locked{opacity:.68}
+body #app #screen .home-mast{background:#f9f7efdf;border:1px solid #d0d7c7;border-radius:9px;padding:12px 16px}
+body #app #screen .home-mast :is(b,span,p){color:var(--ink)!important}
+body #app #screen.qb-riders-quadrant::before{background:linear-gradient(180deg,#e8eddf77,#f4f0e3de 60%,#f4f0e3f5),url('./assets/riderquadrant_background.png') center top / cover no-repeat!important}
+body #app #screen.qb-riders-quadrant::after{background:none!important}
+body #app #screen.qb-riders-quadrant :is(.qb-riders-frame,.card:not(.qb-riders-frame),.panel:not(.qb-riders-frame),.weekly-block,.road-block){background:#fffdf6e8!important;border-color:var(--line)!important;box-shadow:var(--qb-shadow)!important}
+body #app #screen .qb-riders-title-image{filter:drop-shadow(0 1px 2px #40534233)}
+body #app #screen .progress,body #app #campaignStrip .progress{background:var(--qb-progress-track)!important;border-color:#ccd6c6!important;box-shadow:none!important}
+body #app #screen .progress>span,body #app #screen .progress>i,body #app #campaignStrip .progress>span{background:linear-gradient(90deg,var(--qb-progress-start),var(--qb-progress-end))!important;box-shadow:none!important}
+body :is(#app,#view,.qb-modal,dialog) button:not(:where(#mainNav button,.leaflet-container button,.artifact,.text-link,.qb-budget-day)){
+ color:#fffdf6!important;background:#42634e!important;border:1px solid #42634e!important;border-radius:7px!important;box-shadow:none!important;text-shadow:none!important
+}
+body :is(#app,#view,.qb-modal,dialog) button:not(:where(#mainNav button,.leaflet-container button,.artifact,.text-link,.qb-budget-day)).ghost{background:#f8f6ed!important;color:#395540!important;border-color:#bbc9b4!important}
+body :is(#app,#view,.qb-modal,dialog) button:not(:where(#mainNav button,.leaflet-container button,.artifact,.text-link,.qb-budget-day)):is(.active,[aria-selected="true"],[aria-pressed="true"]){background:#365640!important;color:#fffdf6!important;border-color:#365640!important}
+body :is(#app,#view,.qb-modal,dialog) button:not(:where(#mainNav button,.leaflet-container button,.artifact,.text-link,.qb-budget-day)).danger{background:#f8e9e3!important;color:#84382f!important;border-color:#d1a399!important}
+body :is(#app,#view,.qb-modal,dialog) button:not(:where(#mainNav button,.leaflet-container button,.artifact,.text-link,.qb-budget-day)):disabled{background:#e6e9df!important;color:#66715f!important;border-color:#cbd2c5!important;opacity:1!important}
+body :is(#app,#view,.qb-modal,dialog) button.text-link{color:#765a27!important;background:none!important;border:0!important;box-shadow:none!important}
+body #app .topbar button.ghost{background:transparent!important;color:#fffdf6!important;border-color:#a7b69c!important}
+body :is(#app,#view,.qb-modal,dialog) :is(input,textarea,select){background:#fffef8!important;color:var(--ink)!important;border:1px solid #bcc8b6!important;border-radius:7px!important;box-shadow:none!important}
+body :is(#app,#view,.qb-modal,dialog) :is(input,textarea,select,button):focus-visible{outline:2px solid #52765b!important;outline-offset:2px}
+body :is(#app,#view,.qb-modal,dialog) label{color:var(--qb-text-secondary)!important}
+body .qb-modal{background:#263b2b77!important}
+body :is(.qb-modal .qb-dialog,.qb-victory-card,dialog){background:var(--panel)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:12px!important;box-shadow:0 12px 48px #263b2b33!important}
+body :is(.qb-modal,dialog) :is(h1,h2,h3,h4,p,small,summary,.fine,.muted){color:var(--ink)!important;text-shadow:none!important}
+body .qb-modal .qb-ledger-option{background:var(--qb-inset)!important;border-color:var(--line)!important}
+body #app #screen :is(.qb-cal-cell,.qb-map-cell){background:#f6f7ee!important;color:var(--ink)!important;border-color:var(--line)!important}
+body #app #screen :is(.qb-cal-cell.today,.qb-map-cell.revealed,.qb-map-cell.home){background:#dfeadb!important;border-color:#93aa8e!important}
+body #app #screen .qb-cal-cell.blank{background:transparent!important}
+body #app #screen .qb-budget-day{background:#f7f5ec!important;color:#405741!important;border-color:#bdc9b7!important}
+body #app #screen .qb-budget-day.success{background:#dcebd7!important;color:#345a3d!important;border-color:#83a27b!important}
+body #app #screen .qb-budget-day.overspent{background:#f5e2db!important;color:#84382f!important;border-color:#c8998b!important}
+body #app #screen .qb-budget-stats b,body #app #screen .qb-training-simple summary{color:var(--qb-brass-dark)!important}
+body #app #screen .qb-watch-due.overdue{color:var(--red)!important}
+body #app #screen .qb-dawnward-more{background:#f9f7efdd!important;border-color:var(--line)!important}
+body #app #screen .qb-dawnward-more>summary{color:var(--ink)!important}
+*{scrollbar-color:#9eae98 #e9ece2}
+::selection{background:#cdddc5;color:#263b2b}
+@media(hover:hover){body :is(#app,#view,.qb-modal,dialog) button:not(:where(#mainNav button,.leaflet-container button,.artifact,.text-link,.qb-budget-day,.ghost,.danger)):hover:not(:disabled){background:#34543e!important;border-color:#34543e!important}}
+@media(max-width:900px){body{background-attachment:scroll!important}}
+@media(forced-colors:active){body :is(#app,#view,.qb-modal,dialog) button:not(:disabled){background:ButtonFace!important;color:ButtonText!important;border-color:ButtonText!important}}
