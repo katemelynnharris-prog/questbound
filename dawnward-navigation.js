@@ -5,7 +5,7 @@ function qbDawnwardGroups(training, available){
   {label:'Journal',primary:'Quest Journal',tabs:['Quest Journal','Calendar']},
   {label:'Training',primary:training,tabs:[training]},
   {label:'Character',primary:'Character',tabs:['Character']},
-  {label:'Campaign',primary:'Guild',tabs:['Guild','Map','Pastimes','Hall of History']}
+  {label:'Campaign',primary:available.includes('Dawnward')?'Dawnward':'Guild',tabs:['Dawnward','Guild','Map','Pastimes','Hall of History']}
  ];
  const known=new Set(definitions.flatMap(g=>g.tabs).concat('Guild Admin'));
  const extras=available.filter(t=>!known.has(t));
@@ -30,7 +30,7 @@ renderNav=function(){
  (available.includes('Guild Admin')?`<button type="button" class="qb-dawnward-settings ${state.tab==='Guild Admin'?'active':''}" data-qb-dawnward-tab="Guild Admin" aria-label="Guild settings" title="Guild settings" ${state.tab==='Guild Admin'?'aria-current="page"':''}>⚙</button>`:'');
  let sub=document.getElementById('qbDawnwardSubnav');
  if(!sub){sub=document.createElement('nav');sub.id='qbDawnwardSubnav';sub.setAttribute('aria-label','Section navigation');nav.after(sub);}
- const labels={'Quest Journal':'Quests',Calendar:'Calendar',Guild:'Guild & story',Map:'Exploration',Pastimes:'Pastimes','Hall of History':'History'};
+ const labels={'Quest Journal':'Quests',Calendar:'Calendar',Dawnward:'Story & rewards',Guild:'Guild',Map:'Exploration',Pastimes:'Pastimes','Hall of History':'History'};
  sub.hidden=!active||active.tabs.length<2;
  sub.innerHTML=sub.hidden?'':active.tabs.map(t=>qbDawnwardButton(t,labels[t]||t,t===state.tab)).join('');
  for(const el of [nav,sub])el.querySelectorAll('[data-qb-dawnward-tab]').forEach(b=>b.onclick=()=>qbDawnwardNavigate(b.dataset.qbDawnwardTab));
@@ -63,7 +63,7 @@ renderHome=function(){
  const select=s=>screen.querySelector(s),card=k=>select('[data-qb-dawnward-card="'+k+'"]');
  const mast=select('.home-mast'),campaign=select('.campaign-home'),players=select('.players-grid'),streaks=card('streaks'),daily=card('daily'),watch=card('watch'),weekly=card('weekly'),focus=select('.qb-focus-card'),activity=card('activity');
  const actions=document.createElement('section');actions.className='card qb-dawnward-actions';
- actions.innerHTML=`<p class="eyebrow">QUICK ACTIONS</p><div>${qbDawnwardButton(trainingLabel(),'Get or log a workout',false)}${qbDawnwardButton('Quest Journal','Open quest journal',false)}${qbDawnwardButton('Calendar','View calendar',false)}${qbDawnwardButton('Guild','View campaign',false)}</div>`;
+ actions.innerHTML=`<p class="eyebrow">QUICK ACTIONS</p><div>${qbDawnwardButton(trainingLabel(),'Get or log a workout',false)}${qbDawnwardButton('Quest Journal','Open quest journal',false)}${qbDawnwardButton('Calendar','View calendar',false)}${qbDawnwardButton(navItems().includes('Dawnward')?'Dawnward':'Guild','View campaign',false)}</div>`;
  actions.querySelectorAll('button').forEach(b=>b.onclick=()=>qbDawnwardNavigate(b.dataset.qbDawnwardTab));
  // Move existing nodes, never recreate or rewire quest controls.
  const ordered=[mast,campaign,players,streaks,daily,actions,focus,watch,weekly].filter(Boolean);
