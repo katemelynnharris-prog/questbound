@@ -1,0 +1,84 @@
+/* Dawnward navigation and Today layout. Presentation only; retain all canonical actions. */
+function qbDawnwardGroups(training, available){
+ const definitions=[
+  {label:'Today',primary:'Home',tabs:['Home']},
+  {label:'Journal',primary:'Quest Journal',tabs:['Quest Journal','Calendar']},
+  {label:'Training',primary:training,tabs:[training]},
+  {label:'Character',primary:'Character',tabs:['Character']},
+  {label:'Campaign',primary:'Guild',tabs:['Guild','Map','Pastimes','Hall of History']}
+ ];
+ const known=new Set(definitions.flatMap(g=>g.tabs).concat('Guild Admin'));
+ const extras=available.filter(t=>!known.has(t));
+ definitions[4].tabs.push(...extras);
+ return definitions.map(g=>({...g,tabs:g.tabs.filter(t=>available.includes(t))})).filter(g=>g.tabs.length);
+}
+function qbDawnwardNavigate(tab){
+ if(!navItems().includes(tab))return;
+ state.tab=tab;renderNav();renderCampaignStrip();render();window.scrollTo({top:0,behavior:'smooth'});
+}
+function qbDawnwardButton(tab,label,active,extra=''){
+ return `<button type="button" data-qb-dawnward-tab="${esc(tab)}" class="${active?'active ':''}${extra}" ${active?'aria-current="page"':''}>${esc(label)}</button>`;
+}
+renderNav=function(){
+ const nav=document.getElementById('mainNav');if(!nav)return;
+ const focus=document.activeElement?.dataset?.qbDawnwardTab;
+ const available=navItems(),groups=qbDawnwardGroups(trainingLabel(),available);
+ const active=groups.find(g=>g.tabs.includes(state.tab));
+ nav.classList.add('qb-dawnward-nav');nav.classList.remove('qb-nav-more-left','qb-nav-more-right');
+ nav.setAttribute('aria-label','Main navigation');
+ nav.innerHTML=groups.map(g=>qbDawnwardButton(g.primary,g.label,g===active)).join('')+
+ (available.includes('Guild Admin')?`<button type="button" class="qb-dawnward-settings ${state.tab==='Guild Admin'?'active':''}" data-qb-dawnward-tab="Guild Admin" aria-label="Guild settings" title="Guild settings" ${state.tab==='Guild Admin'?'aria-current="page"':''}>⚙</button>`:'');
+ let sub=document.getElementById('qbDawnwardSubnav');
+ if(!sub){sub=document.createElement('nav');sub.id='qbDawnwardSubnav';sub.setAttribute('aria-label','Section navigation');nav.after(sub);}
+ const labels={'Quest Journal':'Quests',Calendar:'Calendar',Guild:'Guild & story',Map:'Exploration',Pastimes:'Pastimes','Hall of History':'History'};
+ sub.hidden=!active||active.tabs.length<2;
+ sub.innerHTML=sub.hidden?'':active.tabs.map(t=>qbDawnwardButton(t,labels[t]||t,t===state.tab)).join('');
+ for(const el of [nav,sub])el.querySelectorAll('[data-qb-dawnward-tab]').forEach(b=>b.onclick=()=>qbDawnwardNavigate(b.dataset.qbDawnwardTab));
+ if(focus)[...nav.querySelectorAll('button'),...sub.querySelectorAll('button')].find(b=>b.dataset.qbDawnwardTab===focus)?.focus({preventScroll:true});
+};
+function qbDawnwardMark(html,key){
+ return typeof html==='string'?html.replace(/<section\b/i,'<section data-qb-dawnward-card="'+key+'"'):html;
+}
+const qbDawnwardOriginalStreak=streakCard;
+streakCard=function(){
+ let html=qbDawnwardOriginalStreak();
+ const budget=state.budgetWeek;
+ if(budget&&Number.isFinite(Number(budget.streak))&&budget.streak!==null){
+  html=html.replace('</section>',`<div class="qb-dawnward-budget"><b>${fmt(budget.streak)} week budget streak</b><small>${budget.claimed?'✓ Secured this week':budget.failed?'This week marked failed':'This week in progress'}</small><button type="button" class="mini ghost" data-qb-dawnward-weekly>Weekly budget</button></div></section>`);
+ }
+ return qbDawnwardMark(html,'streaks');
+};
+const qbDawnwardOriginalDaily=permanentDailyCard;
+permanentDailyCard=function(){return qbDawnwardMark(qbDawnwardOriginalDaily(),'daily')};
+const qbDawnwardOriginalWatch=questWatchCard;
+questWatchCard=function(){return qbDawnwardMark(qbDawnwardOriginalWatch(),'watch')};
+const qbDawnwardOriginalWeekly=weeklyRoadCard;
+weeklyRoadCard=function(){return qbDawnwardMark(qbDawnwardOriginalWeekly(),'weekly')};
+const qbDawnwardOriginalActivity=activityCard;
+activityCard=function(){return qbDawnwardMark(qbDawnwardOriginalActivity(),'activity')};
+const qbDawnwardOriginalHome=renderHome;
+renderHome=function(){
+ const wasOpen=!!screen.querySelector('#qbDawnwardMore')?.open;
+ const result=qbDawnwardOriginalHome();if(state.tab!=='Home')return result;
+ const select=s=>screen.querySelector(s),card=k=>select('[data-qb-dawnward-card="'+k+'"]');
+ const mast=select('.home-mast'),campaign=select('.campaign-home'),players=select('.players-grid'),streaks=card('streaks'),daily=card('daily'),watch=card('watch'),weekly=card('weekly'),focus=select('.qb-focus-card'),activity=card('activity');
+ const actions=document.createElement('section');actions.className='card qb-dawnward-actions';
+ actions.innerHTML=`<p class="eyebrow">QUICK ACTIONS</p><div>${qbDawnwardButton(trainingLabel(),'Get or log a workout',false)}${qbDawnwardButton('Quest Journal','Open quest journal',false)}${qbDawnwardButton('Calendar','View calendar',false)}${qbDawnwardButton('Guild','View campaign',false)}</div>`;
+ actions.querySelectorAll('button').forEach(b=>b.onclick=()=>qbDawnwardNavigate(b.dataset.qbDawnwardTab));
+ // Move existing nodes, never recreate or rewire quest controls.
+ const ordered=[mast,campaign,players,streaks,daily,actions,focus,watch,weekly].filter(Boolean);
+ const unique=[...new Set(ordered)];
+ unique.forEach(node=>screen.appendChild(node));
+ // Remove only layout containers made empty by the moves.
+ [...screen.children].filter(n=>n.matches('.home-two')&&!n.children.length).forEach(n=>n.remove());
+ const rest=[...screen.children].filter(n=>!unique.includes(n)&&n!==activity);
+ if(activity)rest.push(activity);
+ if(rest.length){
+  const more=document.createElement('details');more.id='qbDawnwardMore';more.className='qb-dawnward-more';more.open=wasOpen;
+  const summary=document.createElement('summary');summary.textContent='More guild activity, sidequests & effects';more.appendChild(summary);
+  const content=document.createElement('div');content.className='qb-dawnward-more-content';rest.forEach(n=>content.appendChild(n));more.appendChild(content);screen.appendChild(more);
+ }
+ streaks?.querySelector('[data-qb-dawnward-weekly]')?.addEventListener('click',()=>weekly?.scrollIntoView({behavior:'smooth',block:'start'}));
+ if(typeof qbSizeHomeCampaignBackdropV18==='function')requestAnimationFrame(qbSizeHomeCampaignBackdropV18);
+ return result;
+};
