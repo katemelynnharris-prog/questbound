@@ -1,0 +1,17 @@
+/* Annual campaign board */
+#app #screen .qb-dawn-board,#app #screen .qb-dawn-chapter{padding:clamp(16px,3vw,28px);margin-bottom:18px}
+#app #screen .qb-dawn-chapter>h2{margin-top:4px}
+#app #screen .qb-dawn-month-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0 12px}
+#app #screen .qb-dawn-milestone{min-width:0;padding:16px;border:1px solid var(--line);background:var(--panel2);border-radius:9px;display:grid;gap:9px;align-content:start}
+#app #screen .qb-dawn-milestone-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#app #screen .qb-dawn-milestone h3,#app #screen .qb-dawn-milestone p{margin:0;overflow-wrap:anywhere}
+#app #screen .qb-dawn-status{font-family:var(--sans);font-size:.72rem;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:4px 8px}
+#app #screen .qb-dawn-status.earned{color:#365a3c;background:#dcebd7;border-color:#9ab391}
+#app #screen .qb-dawn-status.redeemed{color:#765a27;background:#f1ead6;border-color:#d4c59c}
+#app #screen .qb-dawn-reward{padding-top:9px;border-top:1px solid var(--line)}
+#app #screen .qb-dawn-event{padding:14px 16px;border-left:3px solid #82a079;background:#e5eddf;border-radius:6px;margin-top:14px}
+#app #screen .qb-dawn-event p{margin:5px 0 0}
+#app #screen .qb-dawn-home-callout{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#fffdf6ed;border:1px solid var(--line);border-radius:9px;padding:14px 18px;margin:12px 0}
+#app #screen .qb-dawn-home-callout p{margin:0 0 5px}
+#app #screen .qb-dawn-milestone .qb-inline-actions{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:760px){#app #screen .qb-dawn-month-grid{grid-template-columns:1fr}}
