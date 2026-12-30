@@ -1,0 +1,42 @@
+/* Dawnward art layer: full ornament only on the Character page. All existing art retained as fallbacks. */
+body{
+ background-image:linear-gradient(180deg,#f6f2e7a0,#e9eddfd9 46%,#f6f2e7f5),url('./assets/dawnward-global.webp'),url('./assets/background_global.png')!important;
+ background-size:cover!important;background-position:center top!important;
+}
+body #app #screen.qb-home-campaign-backdrop::before{
+ background:linear-gradient(0deg,#f1eee3 0%,#f4f0e31a 38%,#dce7d72b 100%),var(--qb-dawn-current-art,url('./assets/dawnward-awakening.webp')) 62% 18% / cover no-repeat,url('./assets/background_campaign.png') 62% 18% / cover no-repeat!important;
+}
+#app #screen .qb-dawn-board{
+ background:linear-gradient(180deg,#fffdf6e8,#fffdf6fa),url('./assets/dawnward-global.webp') center 38% / cover no-repeat!important;
+}
+#app #screen .qb-dawn-chapter-art{display:block;aspect-ratio:16/7;max-height:240px;border-radius:8px;overflow:hidden;margin:0 0 16px;background:#e3e9da url('./assets/background_campaign.png') center / cover no-repeat;border:1px solid #b9b999}
+#app #screen .qb-dawn-chapter-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+#app #screen .qb-dawn-chapter-art img[hidden]{display:none}
+#app #screen .qb-dawn-milestone{background:#f8f6ed;border-color:#d2d8c8}
+#app #screen .qb-dawn-chapter .qb-dawn-event{border:1px solid #a79566;border-left:3px solid #95733b;background:linear-gradient(135deg,#f6f0da,#e5eddf)}
+/* Portrait overlays are only enabled after the transparent frame has loaded. */
+body.qb-dawn-frame-ready #app #screen :is(.qb-character-hero .qb-character-art,.character-hero .character-art):has(>img.qb-profile-character-art){
+ position:relative!important;isolation:isolate;box-sizing:border-box;overflow:hidden!important;background:radial-gradient(ellipse at center,#e0e6d4,transparent 72%)!important;
+ border:0!important;
+}
+body.qb-dawn-frame-ready #app #screen :is(.qb-character-hero .qb-character-art,.character-hero .character-art):has(>img.qb-profile-character-art)>img.qb-profile-character-art{
+ width:80%!important;height:80%!important;max-width:80%!important;max-height:80%!important;object-fit:contain!important;object-position:center center!important;min-height:0!important;flex:none!important;
+}
+body.qb-dawn-frame-ready #app #screen :is(.qb-character-hero .qb-character-art,.character-hero .character-art):has(>img.qb-profile-character-art)::after{
+ content:"";position:absolute;inset:0;z-index:3;background:url('./assets/dawnward-portrait-frame.webp') center / contain no-repeat;pointer-events:none;
+}
+/* Small seals and meters remain compact, with material-inspired details instead of images. */
+body #app #screen .level-seal{
+ border-radius:50%!important;aspect-ratio:1;background:radial-gradient(circle at 36% 28%,#e5d0a0,#a48752 68%,#8a6c3c)!important;border:2px solid #826335!important;
+ box-shadow:inset 0 0 0 1px #eed8a2,0 1px 3px #53422633!important;color:#352e20!important;text-shadow:0 1px #e6cf9b;font-weight:800!important;
+}
+body #app #screen :is(.qb-training-stat,.qb-dawnward-stats,.qb-character-hero,.character-hero,.player-card) .progress{
+ border:1px solid #b2a47c!important;background:#e0e6d9!important;box-shadow:inset 0 1px 2px #584e3b20!important;border-radius:3px!important;
+}
+body #app #screen :is(.qb-training-stat,.qb-dawnward-stats,.qb-character-hero,.character-hero,.player-card) .progress>span{
+ background:linear-gradient(180deg,#78916b,#41664b)!important;box-shadow:inset 0 1px #b8c4a6!important;
+}
+@media(max-width:760px){#app #screen .qb-dawn-chapter-art{aspect-ratio:16/9;max-height:180px;margin-bottom:12px}}
+@media(forced-colors:active){body.qb-dawn-frame-ready #app #screen :is(.qb-character-hero .qb-character-art,.character-hero .character-art)::after{display:none}body #app #screen .level-seal{border:2px solid CanvasText!important;color:CanvasText!important;background:Canvas!important}}
+/* Keep the fixed mobile bar's safe-area padding and top border above theme defaults. */
+@media(max-width:760px){body #app #mainNav.main-nav.qb-dawnward-nav{border-top:1px solid var(--line)!important;border-bottom:0!important;box-shadow:0 -4px 18px #34452d18!important}}
