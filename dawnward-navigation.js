@@ -70,29 +70,55 @@ const qbDawnwardOriginalWeekly=weeklyRoadCard;
 weeklyRoadCard=function(){return qbDawnwardMark(qbDawnwardOriginalWeekly(),'weekly')};
 const qbDawnwardOriginalActivity=activityCard;
 activityCard=function(){return qbDawnwardMark(qbDawnwardOriginalActivity(),'activity')};
+/* Calm Today: retain live original nodes and callbacks, but show tasks before optional details. */
+const qbDawnwardOpenSections=new Map();
+function qbDawnwardFold(key,label,nodes,forceOpen=false){
+ const present=[...new Set(nodes.filter(Boolean))];if(!present.length)return null;
+ const details=document.createElement('details');details.id='qbDawnwardFold-'+key;details.className='qb-dawnward-fold';details.open=forceOpen||!!qbDawnwardOpenSections.get(key);
+ const summary=document.createElement('summary');summary.textContent=label;details.appendChild(summary);
+ const content=document.createElement('div');content.className='qb-dawnward-fold-content';present.forEach(node=>content.appendChild(node));details.appendChild(content);
+ details.addEventListener('toggle',()=>qbDawnwardOpenSections.set(key,details.open));
+ return details;
+}
 const qbDawnwardOriginalHome=renderHome;
 renderHome=function(){
- const wasOpen=!!screen.querySelector('#qbDawnwardMore')?.open;
  const result=qbDawnwardOriginalHome();if(state.tab!=='Home')return result;
  const select=s=>screen.querySelector(s),card=k=>select('[data-qb-dawnward-card="'+k+'"]');
  const mast=select('.home-mast'),campaign=select('.campaign-home'),players=select('.players-grid'),streaks=card('streaks'),daily=card('daily'),watch=card('watch'),weekly=card('weekly'),focus=select('.qb-focus-card'),activity=card('activity');
- const actions=document.createElement('section');actions.className='card qb-dawnward-actions';
- actions.innerHTML=`<p class="eyebrow">QUICK ACTIONS</p><div>${qbDawnwardButton(trainingLabel(),'Get or log a workout',false)}${qbDawnwardButton('Quest Journal','Open quest journal',false)}${qbDawnwardButton('Calendar','View calendar',false)}${qbDawnwardButton(navItems().includes('Dawnward')?'Dawnward':'Guild','View campaign',false)}</div>`;
+ const actions=document.createElement('div');actions.className='qb-dawnward-quick';
+ actions.innerHTML=qbDawnwardButton(trainingLabel(),'Get or log a workout',false)+qbDawnwardButton('Quest Journal','All quests',false);
  actions.querySelectorAll('button').forEach(b=>b.onclick=()=>qbDawnwardNavigate(b.dataset.qbDawnwardTab));
- // Move existing nodes, never recreate or rewire quest controls.
- const ordered=[mast,campaign,players,streaks,daily,actions,focus,watch,weekly].filter(Boolean);
- const unique=[...new Set(ordered)];
- unique.forEach(node=>screen.appendChild(node));
- // Remove only layout containers made empty by the moves.
- [...screen.children].filter(n=>n.matches('.home-two')&&!n.children.length).forEach(n=>n.remove());
- const rest=[...screen.children].filter(n=>!unique.includes(n)&&n!==activity);
- if(activity)rest.push(activity);
- if(rest.length){
-  const more=document.createElement('details');more.id='qbDawnwardMore';more.className='qb-dawnward-more';more.open=wasOpen;
-  const summary=document.createElement('summary');summary.textContent='More guild activity, sidequests & effects';more.appendChild(summary);
-  const content=document.createElement('div');content.className='qb-dawnward-more-content';rest.forEach(n=>content.appendChild(n));more.appendChild(content);screen.appendChild(more);
- }
- streaks?.querySelector('[data-qb-dawnward-weekly]')?.addEventListener('click',()=>weekly?.scrollIntoView({behavior:'smooth',block:'start'}));
- if(typeof qbSizeHomeCampaignBackdropV18==='function')requestAnimationFrame(qbSizeHomeCampaignBackdropV18);
+ const summary=document.createElement('section');summary.className='qb-dawnward-streak-summary';
+ summary.setAttribute('aria-label','Streak summary');
+ const grid=streaks?.querySelector('.streak-grid');
+ if(grid)summary.appendChild(grid);
+ const member=state.trainingPlan?.members?.find(m=>m.user_id===ownUserId());
+ const budget=state.budgetWeek;
+ const metrics=document.createElement('div');metrics.className='qb-dawnward-streak-metrics';
+ if(member){const n=Number(member.workouts??member.visits??0);metrics.innerHTML+=`<span><b>${fmt(member.streak||0)} wk</b> gym streak</span><span><b>${fmt(n)}/2</b> workouts</span>`;}
+ if(budget&&Number.isFinite(Number(budget.streak)))metrics.innerHTML+=`<span><b>${fmt(budget.streak)} wk</b> budget streak</span>`;
+ if(metrics.children.length)summary.appendChild(metrics);
+ const urgent=campaign?.querySelector('#qbClaimCampaign');
+ const ordered=[mast,summary.children.length?summary:null,daily,actions,watch].filter(Boolean);
+ const selected=[...new Set([mast,streaks,daily,watch,weekly,focus,campaign,players,activity].filter(Boolean))];
+ // Detach just the known cards from legacy grid wrappers. All event listeners remain attached.
+ selected.forEach(n=>n.remove());
+ const leftovers=[...screen.children].filter(n=>!(n.matches('.home-two')&&!n.children.length));
+ [...screen.children].forEach(n=>n.remove());
+ ordered.forEach(n=>screen.appendChild(n));
+ const folds=[
+  qbDawnwardFold('weekly','Weekly challenge & budget',[weekly]),
+  qbDawnwardFold('focus','Pinned quests',[focus]),
+  qbDawnwardFold('streaks','Streak details & gym progress',[streaks]),
+  qbDawnwardFold('characters','Characters & XP',[players]),
+  qbDawnwardFold('campaign','Campaign progress & rewards',[campaign],!!urgent),
+  qbDawnwardFold('other','Guild activity, sidequests & effects',[...leftovers,activity])
+ ].filter(Boolean);
+ const extras=document.createElement('section');extras.className='qb-dawnward-extras';extras.setAttribute('aria-label','More questbound tools');folds.forEach(n=>extras.appendChild(n));if(folds.length)screen.appendChild(extras);
+ // Keep the budget shortcut functional even when its destination is collapsed.
+ streaks?.querySelector('[data-qb-dawnward-weekly]')?.addEventListener('click',()=>{const fold=screen.querySelector('#qbDawnwardFold-weekly');if(fold)fold.open=true;weekly?.scrollIntoView({behavior:'smooth',block:'start'})});
+ // The artwork belongs in a compact masthead, not behind an entire long dashboard.
+ if(typeof qbClearHomeCampaignBackdropV18==='function')qbClearHomeCampaignBackdropV18();
+ requestAnimationFrame(()=>{if(state.tab==='Home'&&typeof qbClearHomeCampaignBackdropV18==='function')qbClearHomeCampaignBackdropV18()});
  return result;
 };
