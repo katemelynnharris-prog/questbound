@@ -122,3 +122,15 @@ renderHome=function(){
  requestAnimationFrame(()=>{if(state.tab==='Home'&&typeof qbClearHomeCampaignBackdropV18==='function')qbClearHomeCampaignBackdropV18()});
  return result;
 };
+
+/* In the journal, show search/filters and the actual list first. Optional panels stay accessible. */
+const qbDawnwardJournalBeforeClarity=renderJournal;
+renderJournal=function(){
+ const result=qbDawnwardJournalBeforeClarity();if(state.tab!=='Quest Journal')return result;
+ for(const [key,label,selector] of [['journal-watch','Deadlines & rhythms','.qb-quest-watch,[data-qb-quest-watch],[data-qb-dawnward-card="watch"]'],['journal-focus','Pinned quests & focus board','.qb-focus-card']]){
+  const panel=screen.querySelector(selector);if(!panel||panel.closest('.qb-dawnward-fold'))continue;
+  const marker=document.createElement('div');panel.before(marker);
+  const fold=qbDawnwardFold(key,label,[panel]);if(fold)marker.replaceWith(fold);else marker.remove();
+ }
+ return result;
+};
