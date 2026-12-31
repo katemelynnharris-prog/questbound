@@ -174,3 +174,14 @@ body #app #gameView #screen .qb-dawnward-fold-content>.card{margin:0!important;b
 body #app #gameView #screen .qb-dawnward-fold-content .campaign-home{padding:8px!important}
 body #app #gameView #screen .qb-dawnward-fold-content .home-two{margin:0!important}
 @media(max-width:420px){body #app #gameView #screen .qb-dawnward-streak-summary .streak-grid>div{padding:8px 3px!important}body #app #gameView #screen .qb-dawnward-streak-summary .streak-grid>div :is(span,small){font-size:.68rem!important}}
+
+
+/* Consistent final disclosure styling for the Journal and Dawnward story. */
+body #app #gameView #screen :is(.qb-dawn-chapter-disclosure,.qb-dawnward-fold:not(.qb-dawnward-extras *)){
+ background:#fffdf6!important;border:1px solid #d2d8c8!important;border-radius:9px!important;margin:0 0 10px!important;overflow:hidden
+}
+body #app #gameView #screen .qb-dawn-chapter-disclosure>summary small{display:block;font-size:.7rem;letter-spacing:.07em;font-weight:500;color:#536453!important;margin:4px 0 0 17px}
+body #app #gameView #screen .qb-dawn-chapter-disclosure>.qb-dawn-chapter{border:0!important;border-radius:0!important;margin:0!important;box-shadow:none!important;padding:12px!important}
+body #app #gameView #screen :is(.card,.panel,.qb-dawn-milestone,.qb-training-week-simple) .eyebrow{color:#705323!important}
+body #app #gameView #screen .qb-dawnward-fold>summary::marker{color:#705323}
+body #app #gameView #screen .qb-dawnward-fold>summary:focus-visible{outline:2px solid #52765b;outline-offset:-3px}
