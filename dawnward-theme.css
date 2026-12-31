@@ -96,3 +96,81 @@ body #app #screen .qb-dawnward-more>summary{color:var(--ink)!important}
 @media(hover:hover){body :is(#app,#view,.qb-modal,dialog) button:not(:where(#mainNav button,.leaflet-container button,.artifact,.text-link,.qb-budget-day,.ghost,.danger)):hover:not(:disabled){background:#34543e!important;border-color:#34543e!important}}
 @media(max-width:900px){body{background-attachment:scroll!important}}
 @media(forced-colors:active){body :is(#app,#view,.qb-modal,dialog) button:not(:disabled){background:ButtonFace!important;color:ButtonText!important;border-color:ButtonText!important}}
+
+
+/* Dawnward clarity pass. Scope to the app's light surfaces; preserve image art, semantic states and dark actions. */
+body #app #gameView #screen{
+ --qb-text:#263b2e;--qb-text-secondary:#405446;--qb-text-muted:#536453;--qb-brass-dark:#705323;
+}
+body #app #gameView #screen :is(h1,h2,h3,h4,h5,h6,.quest-title,.page-title,.section-title,.card-title,.character-name,.campaign-title){color:var(--qb-text)!important;text-shadow:none!important}
+body #app #gameView #screen :is(.eyebrow,.section-label,.category-label,.overline,.panel-label){color:var(--qb-brass-dark)!important}
+body #app #gameView #screen :is(.card,.panel,.player-card,.weekly-block,.road-block,.qb-gym-home,.qb-training-week-simple,.qb-dawn-home-callout,.qb-focus-card,.qb-training-objective,.qb-victory-callout,.qb-rested-ready,.qb-personal-fate,.qb-weekly-success,.qb-plan-history-row,.qb-dawn-milestone,.qb-dawn-event,.qb-dawn-reset-notice,.qb-journal-controls,.qb-ability-ledger-entry,.qb-stat-deltas span,.qb-budget-stats,.qb-training-bonus,.qb-budget,.qb-riders-frame,.qb-character-hero,.character-hero,.training-hero,.guild-banner,.ledger-head,.hall-hero,.qb-watch-postponed,.qb-daily-row,.watch-row,.quest-row,.activity-row,.history-row,.qb-gym-person,.qb-training-stat){
+ color:var(--qb-text)!important;text-shadow:none!important;
+}
+body #app #gameView #screen :is(.card,.panel,.player-card,.weekly-block,.road-block,.qb-gym-home,.qb-training-week-simple,.qb-dawn-home-callout,.qb-focus-card,.qb-training-objective,.qb-victory-callout,.qb-rested-ready,.qb-personal-fate,.qb-weekly-success,.qb-plan-history-row,.qb-dawn-milestone,.qb-dawn-event,.qb-dawn-reset-notice,.qb-journal-controls,.qb-ability-ledger-entry,.qb-budget-stats,.qb-training-bonus,.qb-budget,.qb-riders-frame,.qb-character-hero,.character-hero,.training-hero,.guild-banner,.ledger-head,.hall-hero,.qb-watch-postponed,.qb-daily-row,.watch-row,.quest-row,.activity-row,.history-row,.qb-gym-person,.qb-training-stat) :is(b,strong,small,span,p,summary,dt,dd,li,label,blockquote):not(:where(button *,a *, .artifact *, .leaflet-container *, .good,.red,.gold,.xp,.xp-value,.reward-value,.qb-dawn-status,.level-seal,.qb-watch-due,.status-chip,.badge,.chip,.tag,.count-pill)){
+ color:var(--qb-text)!important;text-shadow:none!important;
+}
+body #app #gameView #screen :is(.qb-training-week-simple,.qb-dawn-home-callout,.qb-training-objective,.qb-rested-ready,.qb-personal-fate,.qb-weekly-success,.qb-plan-history-row,.qb-budget-stats,.qb-training-bonus,.qb-watch-postponed){
+ background:#edf1e6!important;border-color:#c5cfbf!important;color:var(--qb-text)!important;box-shadow:none!important;
+}
+body #app #gameView #screen :is(.qb-rested-ready,.qb-weekly-success){background:#dcebd7!important;color:#31543d!important}
+body #app #gameView #screen :is(.quest-meta,.progress-meta,.qb-workout-duration,.qb-training-story,.qb-training-phases,.assignment-head,.training-rewards,.qb-mini-stats,.player-badges,.qb-ability-stat,.qb-ability-detail-stat,.qb-journal-search,.qb-character-summary){
+ color:var(--qb-text-secondary)!important;text-shadow:none!important;
+}
+body #app #gameView #screen :is(.quest-meta,.progress-meta,.qb-workout-duration,.qb-training-story,.qb-training-phases,.assignment-head,.training-rewards,.qb-mini-stats,.player-badges,.qb-ability-stat,.qb-ability-detail-stat,.qb-character-summary) :is(b,strong,span,small):not(:where(button *, .good,.red,.gold,.level-seal,.status-chip,.badge,.chip)){
+ color:var(--qb-text)!important;text-shadow:none!important
+}
+body #app #gameView #screen :is(.count-pill,.status-chip,.rank-badge,.level-badge,.chip,.badge,.tag,.bonus-chip,.featured-bonus,.delta-chip,.qb-daily-count,.qb-stat-deltas span){
+ background:#e6ecdf!important;color:#36513c!important;border-color:#b9c9b2!important;text-shadow:none!important;box-shadow:none!important;
+}
+body #app #gameView #screen :is(.count-pill,.status-chip,.rank-badge,.level-badge,.chip,.badge,.tag,.bonus-chip,.featured-bonus,.delta-chip,.qb-daily-count,.qb-stat-deltas span) :is(b,strong,span,small){color:inherit!important}
+body #app #gameView #screen :is(.good,.qb-watch-due:not(.overdue)){color:#376044!important}
+body #app #gameView #screen :is(.red,.qb-watch-due.overdue){color:#84382f!important}
+body #app #gameView #screen :is(.gold,.xp,.xp-value,.reward-value,.gold-value,.highlight-value){color:#705323!important}
+body #app #gameView #screen button:not(:where(.leaflet-container button,.artifact,.text-link,.qb-budget-day)) :is(span,b,strong,small,svg){color:inherit!important;text-shadow:none!important}
+body #app #gameView #screen button.ghost:not(:is(.active,[aria-pressed="true"],[aria-selected="true"])){background:#f8f6ed!important;color:#395540!important;border-color:#bbc9b4!important}
+body #app #gameView #screen button.ghost.danger{color:#84382f!important;background:#f8e9e3!important;border-color:#d1a399!important}
+body #app #gameView #screen button:disabled:not(:where(.leaflet-container button,.artifact,.qb-budget-day)){background:#e6e9df!important;color:#536453!important;border-color:#cbd2c5!important}
+body #app #gameView #screen button.qb-budget-day :is(span,strong,small){color:inherit!important}
+body #app #gameView #screen button.qb-budget-day:disabled{opacity:1!important}
+body #app #gameView #screen a:not(:where(.leaflet-container a,.artifact a)){color:#395c44!important;text-shadow:none!important}
+body .qb-modal .qb-dialog :is(b,strong,span,label,summary,li,dt,dd):not(:where(button *, .good,.red,.gold)){color:#263b2e!important;text-shadow:none!important}
+body .qb-modal .qb-dialog button :is(b,strong,span,small){color:inherit!important}
+body #app #gameView #screen .qb-dawn-status.locked{background:#eeefe5!important;color:#536453!important}
+body #app #gameView #screen .qb-dawn-status.earned{background:#dcebd7!important;color:#365a3c!important}
+body #app #gameView #screen .qb-dawn-status.redeemed{background:#f1ead6!important;color:#705323!important}
+/* Today: a compact masthead, one continuous daily list, two shortcuts, and quiet disclosure rows. */
+body #app #gameView #screen:has(>.qb-dawnward-quick)::before,body #app #gameView #screen:has(>.qb-dawnward-quick)::after{display:none!important}
+body #app #gameView #screen:has(>.qb-dawnward-quick)>.home-mast{
+ display:flex!important;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;padding:12px 14px!important;margin:0 0 10px!important;
+ min-height:90px;background:linear-gradient(90deg,#fffdf6f5 10%,#fffdf6d9 58%,#fffdf688),var(--qb-dawn-current-art,url('./assets/dawnward-awakening.webp')) center 42% / cover no-repeat!important;
+ border:1px solid #c7cebd!important;border-radius:9px!important;box-shadow:none!important
+}
+body #app #gameView #screen:has(>.qb-dawnward-quick)>.home-mast .date-banner{background:none!important;box-shadow:none!important;border:0!important;padding:0!important}
+body #app #gameView #screen .qb-dawnward-streak-summary{margin:0 0 12px;padding:0}
+body #app #gameView #screen .qb-dawnward-streak-summary .streak-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:0!important;margin:0!important;background:#f8f7ee;border:1px solid #d2d8c8;border-radius:8px;overflow:hidden}
+body #app #gameView #screen .qb-dawnward-streak-summary .streak-grid>div{min-width:0!important;background:transparent!important;border:0!important;border-right:1px solid #d2d8c8!important;border-radius:0!important;box-shadow:none!important;padding:9px 5px!important;display:flex!important;flex-direction:column;align-items:center;text-align:center;gap:2px}
+body #app #gameView #screen .qb-dawnward-streak-summary .streak-grid>div:last-child{border-right:0!important}
+body #app #gameView #screen .qb-dawnward-streak-summary .streak-grid>div>b{font-size:clamp(1.1rem,4vw,1.6rem)!important;line-height:1.2!important;color:#263b2e!important}
+body #app #gameView #screen .qb-dawnward-streak-summary .streak-grid>div :is(span,small){font-size:.72rem!important;line-height:1.25!important;color:#405446!important;overflow-wrap:anywhere;white-space:normal!important}
+body #app #gameView #screen .qb-dawnward-streak-metrics{display:flex;flex-wrap:wrap;gap:5px 14px;padding:8px 3px 0;font-size:.85rem;color:#405446!important}
+body #app #gameView #screen .qb-dawnward-streak-metrics b{color:#263b2e!important}
+body #app #gameView #screen:has(>.qb-dawnward-quick)>[data-qb-dawnward-card="daily"]{padding:14px!important;margin:0 0 12px!important;box-shadow:none!important}
+body #app #gameView #screen:has(>.qb-dawnward-quick) :is(.qb-daily-compact-grid,.qb-daily-grid,.watch-list){display:grid!important;grid-template-columns:1fr!important;gap:0!important}
+body #app #gameView #screen:has(>.qb-dawnward-quick) :is(.qb-daily-row,.watch-row){background:transparent!important;border:0!important;border-top:1px solid #dbe0d2!important;border-radius:0!important;padding:10px 0!important;margin:0!important;box-shadow:none!important;min-width:0}
+body #app #gameView #screen:has(>.qb-dawnward-quick) .qb-daily-row.done{background:#edf1e6!important;padding-inline:6px!important}
+body #app #gameView #screen:has(>.qb-dawnward-quick) .qb-daily-row button,body #app #gameView #screen:has(>.qb-dawnward-quick) .watch-row button{min-height:38px!important;white-space:normal!important}
+body #app #gameView #screen:has(>.qb-dawnward-quick)>[data-qb-dawnward-card="watch"]{padding:14px!important;box-shadow:none!important;margin:0 0 12px!important}
+body #app #gameView #screen .qb-dawnward-quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:0 0 12px}
+body #app #gameView #screen .qb-dawnward-quick button{min-height:44px!important;white-space:normal!important;font-size:.94rem!important}
+body #app #gameView #screen .qb-dawnward-quick button+button{background:#f8f6ed!important;color:#395540!important;border-color:#bbc9b4!important}
+body #app #gameView #screen .qb-dawnward-extras{display:grid;gap:0;border:1px solid #d2d8c8;border-radius:9px;background:#fffdf6;overflow:hidden;margin:0 0 12px}
+body #app #gameView #screen .qb-dawnward-fold{margin:0!important;border:0!important;border-bottom:1px solid #d2d8c8!important;border-radius:0!important;box-shadow:none!important;background:none!important}
+body #app #gameView #screen .qb-dawnward-fold:last-child{border-bottom:0!important}
+body #app #gameView #screen .qb-dawnward-fold>summary{padding:14px 12px!important;min-height:44px;cursor:pointer;color:#263b2e!important;font-size:.96rem;font-weight:600}
+body #app #gameView #screen .qb-dawnward-fold[open]>summary{background:#edf1e6!important}
+body #app #gameView #screen .qb-dawnward-fold-content{padding:10px;display:grid;gap:12px}
+body #app #gameView #screen .qb-dawnward-fold-content>.card{margin:0!important;box-shadow:none!important}
+body #app #gameView #screen .qb-dawnward-fold-content .campaign-home{padding:8px!important}
+body #app #gameView #screen .qb-dawnward-fold-content .home-two{margin:0!important}
+@media(max-width:420px){body #app #gameView #screen .qb-dawnward-streak-summary .streak-grid>div{padding:8px 3px!important}body #app #gameView #screen .qb-dawnward-streak-summary .streak-grid>div :is(span,small){font-size:.68rem!important}}
