@@ -46,7 +46,27 @@ function qbDawnwardBoard(){
  const count=Array.from({length:12},(_,i)=>i+1).filter(n=>qbDawnwardSlotEarned(n,rows)).length;
  return `<section class="card qb-dawn-board"><p class="eyebrow">THE 2027 CAMPAIGN · SHARED ADVENTURE</p><h1>The Dawnward Campaign</h1><p>Build a flourishing stronghold together, one real-life accomplishment at a time.</p><p><b>${count} / 12 monthly goals completed</b></p><div class="progress"><span style="width:${count/12*100}%"></span></div><p class="fine">Set one measurable goal for each month. Goals and reward choices are shared with your guild. Progress is logged manually; it does not award extra XP or alter the existing XP campaign. Completing all three monthly goals earns that chapter's reward and opens the next story.</p></section>${QB_DAWN_CHAPTERS.map((ch,i)=>{const open=qbDawnwardChapterOpen(i,rows),done=qbDawnwardSlotEarned(13+i,rows);return `<section class="card qb-dawn-chapter">${open?qbDawnwardChapterArt(i):''}<p class="eyebrow">${['JAN – MAR','APR – JUN','JUL – SEP','OCT – DEC'][i]} · ${done?'CHAPTER COMPLETE':open?'STORY UNLOCKED':'STORY LOCKED'}</p><h2>${esc(ch.title)}</h2><p>${esc(open?ch.story:'Complete the preceding chapters to reveal this part of the story.')}</p>${done?`<div class="qb-dawn-event"><b>Story event unlocked</b><p>${esc(ch.event)}</p></div>`:''}<div class="qb-dawn-month-grid">${[1,2,3].map(n=>qbDawnwardTile(i*3+n,rows)).join('')}</div>${qbDawnwardTile(13+i,rows)}</section>`}).join('')}<section class="card qb-dawn-chapter"><p class="eyebrow">THE FINAL CELEBRATION</p><h2>Annual victory</h2>${qbDawnwardTile(17,rows)}</section>`;
 }
-function qbDawnwardRender(){if(typeof qbClearHomeCampaignBackdropV18==='function')qbClearHomeCampaignBackdropV18();screen.classList.remove('qb-riders-quadrant');screen.style.removeProperty('--qb-dawn-current-art');screen.innerHTML=qbDawnwardBoard();screen.querySelectorAll('.qb-dawn-chapter-art img').forEach(img=>{const fallback=()=>{img.hidden=true};img.addEventListener('error',fallback,{once:true});if(img.complete&&!img.naturalWidth)fallback()});qbDawnwardWire()}
+const qbDawnwardChapterDisclosure=new Map();
+function qbDawnwardRender(){
+ if(typeof qbClearHomeCampaignBackdropV18==='function')qbClearHomeCampaignBackdropV18();screen.classList.remove('qb-riders-quadrant');screen.style.removeProperty('--qb-dawn-current-art');
+ screen.innerHTML=qbDawnwardBoard();
+ const rows=qbDawnwardGuild===state.membership?.guild_id?qbDawnwardRows:null;
+ if(rows){
+  const active=qbDawnwardArtIndex(rows);
+  [...screen.querySelectorAll('.qb-dawn-chapter')].forEach((section,i)=>{
+   const title=section.querySelector('h2')?.textContent||'Annual victory';
+   const heading=section.querySelector('.eyebrow')?.textContent||'';
+   const details=document.createElement('details');details.className='qb-dawnward-fold qb-dawn-chapter-disclosure';
+   details.open=qbDawnwardChapterDisclosure.has(i)?qbDawnwardChapterDisclosure.get(i):i===active;
+   const summary=document.createElement('summary');summary.textContent=title;
+   if(heading){const status=document.createElement('small');status.textContent=heading;summary.appendChild(status)}
+   details.appendChild(summary);section.before(details);details.appendChild(section);
+   details.addEventListener('toggle',()=>qbDawnwardChapterDisclosure.set(i,details.open));
+  });
+ }
+ screen.querySelectorAll('.qb-dawn-chapter-art img').forEach(img=>{const fallback=()=>{img.hidden=true};img.addEventListener('error',fallback,{once:true});if(img.complete&&!img.naturalWidth)fallback()});
+ qbDawnwardWire();
+}
 const qbDawnwardBeforeNavItems=navItems;
 navItems=function(){return [...qbDawnwardBeforeNavItems(),'Dawnward']};
 const qbDawnwardBeforeRender=render;
