@@ -113,3 +113,117 @@ body.qb-dawn-frame-ready #app #gameView #screen :is(.qb-character-hero .qb-chara
  body #app #gameView #screen .qb-character-columns .qb-spec-row{background:Canvas!important;border-color:CanvasText!important}
  body #app #gameView #screen .qb-character-columns .qb-spec-row>div :is(b,span){color:CanvasText!important}
 }
+
+
+/* Training polish — both Rider's Quadrant and Witcher Trials.
+   Keep the original logos and workout actions; remove legacy dark boxes and excess vertical spacing. */
+body #app #gameView #screen:has(>.qb-training-simple) .training-hero{
+ box-sizing:border-box!important;min-height:0!important;height:auto!important;padding:16px 18px!important;
+ margin:0 auto 12px!important;max-width:920px!important;border-radius:12px!important;background:#fffdf6!important;
+ box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+body #app #gameView #screen:has(>.qb-training-simple) .training-hero .eyebrow{margin:0 0 6px!important;font-size:.7rem!important}
+body #app #gameView #screen:has(>.qb-training-simple) .training-hero :is(.qb-riders-title-image,.qb-witcher-title-image){
+ display:block!important;width:auto!important;max-width:100%!important;height:auto!important;max-height:84px!important;
+ object-fit:contain!important;object-position:left center!important;margin:0!important;filter:none!important;
+}
+body #app #gameView #screen:has(>.qb-training-simple) .training-hero h1.qb-witcher-title{margin:0!important;line-height:1!important}
+body #app #gameView #screen:has(>.qb-training-simple) .training-hero p:last-child{
+ margin:6px 0 0!important;line-height:1.4!important;font-size:.96rem!important;color:#405446!important
+}
+body #app #gameView #screen.qb-riders-quadrant:has(>.qb-training-simple)::before{
+ background:linear-gradient(180deg,#f1eee3a8 0%,#f1eee3e8 28%,#f1eee3fa 62%),url('./assets/riderquadrant_background.png') center top / cover no-repeat!important
+}
+body #app #gameView #screen .qb-training-simple{display:grid!important;gap:12px!important;width:100%;min-width:0;max-width:920px;margin:0 auto!important}
+body #app #gameView #screen .qb-training-simple>section,
+body #app #gameView #screen .qb-training-simple>details{
+ box-sizing:border-box!important;min-width:0!important;margin:0!important;box-shadow:none!important
+}
+body #app #gameView #screen .qb-training-simple>.card{
+ padding:18px!important;border:1px solid #d2d8c8!important;border-radius:10px!important;background:#fffdf6!important;
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important
+}
+body #app #gameView #screen .qb-training-simple .qb-training-week-simple{
+ display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:12px!important;align-items:center!important;
+ padding:14px!important;border:1px solid #c5cfbf!important;border-radius:10px!important;background:#edf1e6!important;
+}
+body #app #gameView #screen .qb-training-week-simple>div,
+body #app #gameView #screen .qb-training-week-simple>p{min-width:0!important;margin:0!important}
+body #app #gameView #screen .qb-training-week-simple>div>.eyebrow{margin:0 0 5px!important;font-size:.68rem!important;line-height:1.2!important}
+body #app #gameView #screen .qb-training-week-simple h2{
+ font-family:var(--sans,system-ui,sans-serif)!important;font-size:1.05rem!important;font-weight:700!important;
+ line-height:1.3!important;letter-spacing:0!important;text-transform:none!important;margin:0 0 7px!important;overflow-wrap:normal
+}
+body #app #gameView #screen .qb-training-week-simple>p>b{
+ display:block;font-family:var(--sans,system-ui,sans-serif)!important;font-size:.88rem!important;line-height:1.35!important;color:#263b2e!important
+}
+body #app #gameView #screen .qb-training-week-simple>p>small{
+ display:block;font-family:var(--sans,system-ui,sans-serif)!important;font-size:.75rem!important;line-height:1.35!important;margin:3px 0 0!important;color:#405446!important
+}
+body #app #gameView #screen .qb-training-week-simple .progress.slim{
+ height:7px!important;min-height:7px!important;margin:0!important;border:1px solid #c5cfbf!important;border-radius:5px!important;box-shadow:none!important
+}
+body #app #gameView #screen .qb-training-simple .qb-plan-contract>h2,
+body #app #gameView #screen .qb-training-simple .qb-dawnward-stats>h2{
+ margin:0 0 8px!important;font-size:clamp(1.4rem,4vw,1.85rem)!important;line-height:1.2!important
+}
+body #app #gameView #screen .qb-training-simple :is(.qb-plan-contract,.qb-dawnward-stats)>.eyebrow{margin:0 0 8px!important}
+body #app #gameView #screen .qb-training-simple .qb-workout-duration{margin:0 0 12px!important;line-height:1.4!important}
+body #app #gameView #screen .qb-training-simple .qb-dawnward-request{gap:12px!important;margin:12px 0 4px!important}
+body #app #gameView #screen .qb-training-simple .qb-dawnward-request-grid{gap:12px!important}
+body #app #gameView #screen .qb-training-simple .qb-dawnward-request label{
+ gap:5px!important;margin:0!important;font-family:var(--sans,system-ui,sans-serif)!important;font-size:.8rem!important;
+ font-weight:600!important;line-height:1.35!important;letter-spacing:0!important;text-transform:none!important
+}
+body #app #gameView #screen .qb-training-simple .qb-dawnward-request select{
+ box-sizing:border-box!important;min-height:44px!important;height:auto!important;padding:9px 10px!important;
+ font-family:var(--sans,system-ui,sans-serif)!important;font-size:16px!important;line-height:1.3!important
+}
+body #app #gameView #screen .qb-training-simple .qb-workout-primary{margin:6px 0!important;min-height:44px!important}
+body #app #gameView #screen .qb-training-simple .qb-plan-contract details{margin:10px 0 0!important}
+body #app #gameView #screen .qb-training-simple .qb-plan-contract details>summary{
+ padding:10px 0!important;border-top:1px solid #d2d8c8!important;line-height:1.35!important
+}
+/* Attribute rows are deliberately unboxed; only the progress tracks are filled. Also fix the same panel on Character. */
+body #app #gameView #screen .qb-dawnward-stats .qb-training-bars{gap:14px 20px!important;margin:14px 0!important}
+body #app #gameView #screen .qb-dawnward-stats .qb-training-stat{
+ background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;gap:5px!important
+}
+body #app #gameView #screen .qb-dawnward-stats .qb-training-stat-head{
+ display:flex!important;align-items:baseline!important;justify-content:space-between!important;gap:8px!important;margin:0!important
+}
+body #app #gameView #screen .qb-dawnward-stats .qb-training-stat-head>span,
+body #app #gameView #screen .qb-dawnward-stats .qb-training-stat-head>b{
+ font-family:var(--sans,system-ui,sans-serif)!important;font-size:.85rem!important;line-height:1.3!important;
+ text-transform:none!important;letter-spacing:0!important;color:#263b2e!important;opacity:1!important
+}
+body #app #gameView #screen .qb-dawnward-stats .qb-training-stat-head>b{white-space:nowrap!important;font-variant-numeric:tabular-nums}
+body #app #gameView #screen .qb-dawnward-stats .qb-training-stat .progress.slim{
+ height:8px!important;min-height:8px!important;margin:0!important;background:#e3eadc!important;
+ border:1px solid #c0cbb9!important;border-radius:5px!important;box-shadow:none!important
+}
+body #app #gameView #screen .qb-dawnward-stats .qb-training-stat .progress>span{
+ background:#52765b!important;border-radius:4px!important;box-shadow:none!important
+}
+body #app #gameView #screen .qb-training-simple .qb-dawnward-stats>p:not(.eyebrow){line-height:1.45!important;margin:8px 0!important}
+body #app #gameView #screen .qb-training-simple .qb-dawnward-stats>.fine{font-size:.88rem!important;color:#405446!important}
+body #app #gameView #screen .qb-training-simple>details.card{padding:0 16px!important}
+body #app #gameView #screen .qb-training-simple>details.card>summary{
+ box-sizing:border-box!important;min-height:44px!important;padding:12px 0!important;margin:0!important;line-height:1.35!important;
+ color:#263b2e!important;font-size:1rem!important
+}
+body #app #gameView #screen .qb-training-simple>details.card[open]{padding-bottom:14px!important}
+body #app #gameView #screen .qb-training-simple .qb-plan-history-row{padding:10px!important;border:1px solid #d2d8c8!important;border-radius:6px!important;margin:7px 0!important}
+body #app #gameView #screen .qb-training-simple .qb-workout-steps li{border-color:#d2d8c8!important}
+body #app #gameView #screen .qb-training-simple .qb-set-grid :is(fieldset,legend){border-color:#c5cfbf!important;color:#405446!important}
+@media(max-width:600px){
+ body #app #gameView #screen:has(>.qb-training-simple) .training-hero{padding:12px 14px!important;margin-bottom:10px!important}
+ body #app #gameView #screen:has(>.qb-training-simple) .training-hero :is(.qb-riders-title-image,.qb-witcher-title-image){max-height:64px!important}
+ body #app #gameView #screen .qb-training-simple>.card{padding:14px!important}
+ body #app #gameView #screen .qb-training-simple>details.card{padding:0 14px!important}
+ body #app #gameView #screen .qb-training-simple .qb-training-week-simple{gap:10px!important;padding:12px!important}
+}
+@media(max-width:360px){
+ body #app #gameView #screen .qb-training-simple .qb-training-week-simple{grid-template-columns:minmax(0,1fr)!important;gap:9px!important}
+ body #app #gameView #screen .qb-training-week-simple>p{border-top:1px solid #c5cfbf!important;padding-top:8px!important}
+}
